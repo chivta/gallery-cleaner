@@ -8,9 +8,7 @@ struct HomeView: View {
     let reviewStore: ReviewStoring
 
     @State private var showTrash: Bool = false
-    /// Incremented on every re-appearance (after the initial load) so `task(id:)` re-fires.
-    @State private var refreshToken: Int = 0
-    @State private var hasAppeared: Bool = false
+    @State private var hasLoaded: Bool = false
 
     // Month name formatter: "LLLL yyyy" → e.g. "January 2024" or "Січень 2024"
     private static let monthFormatter: DateFormatter = {
@@ -40,22 +38,19 @@ struct HomeView: View {
                 trashToolbarButton
             }
         }
-        .sheet(isPresented: $showTrash) {
+        .sheet(isPresented: $showTrash, onDismiss: {
+            // The library only shrinks after a confirmed batch delete, which happens
+            // in the trash sheet — refetch so month counts reflect it.
+            Task { await viewModel.refresh() }
+        }) {
             TrashReviewView(photoSource: photoSource, reviewStore: reviewStore)
         }
-        .task(id: refreshToken) {
-            if !hasAppeared {
-                hasAppeared = true
-                await viewModel.onAppear()
-            } else {
-                await viewModel.refresh()
-            }
-        }
-        .onAppear {
-            // After the initial appearance, each subsequent onAppear (e.g. pop from session)
-            // bumps the token so that task(id:) refires and calls refresh().
-            guard hasAppeared else { return }
-            refreshToken += 1
+        .task {
+            // Load once; reviewed percentages and the trash badge update live via
+            // observation, so pop-backs from sessions don't need a refetch.
+            guard !hasLoaded else { return }
+            hasLoaded = true
+            await viewModel.onAppear()
         }
     }
 
@@ -108,13 +103,9 @@ struct HomeView: View {
                     .padding(.horizontal, AppConstants.horizontalPadding)
 
                 ForEach(months) { month in
-                    NavigationLink {
-                        SwipeDeckView(
-                            month: month,
-                            photoSource: photoSource,
-                            reviewStore: reviewStore
-                        )
-                    } label: {
+                    // Value-based link: the destination (and its session view model)
+                    // is only constructed on navigation, not for every visible card.
+                    NavigationLink(value: month) {
                         MonthCardView(
                             month: month,
                             reviewedFraction: viewModel.reviewedFraction(for: month),
@@ -127,6 +118,14 @@ struct HomeView: View {
                 }
             }
             .padding(.vertical, AppConstants.verticalSpacing)
+        }
+        .refreshable { await viewModel.refresh() }
+        .navigationDestination(for: MonthPeriod.self) { month in
+            SwipeDeckView(
+                month: month,
+                photoSource: photoSource,
+                reviewStore: reviewStore
+            )
         }
     }
 

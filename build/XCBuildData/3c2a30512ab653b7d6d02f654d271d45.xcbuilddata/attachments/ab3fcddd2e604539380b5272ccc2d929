@@ -1,0 +1,26 @@
+{
+  "" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/GalleryCore-primary.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/GalleryCore-primary.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/GalleryCore-primary.dia",
+    "emit-module-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/GalleryCore-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/GalleryCore-primary-emit-module.dia",
+    "pch" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/GalleryCore-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/GalleryCore-primary.swiftdeps"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/Sources/GalleryCore/CoreConstants.swift" : {
+    "index-unit-output-path" : "/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/CoreConstants.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/CoreConstants.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/CoreConstants.o"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/Sources/GalleryCore/GroupingEngine.swift" : {
+    "index-unit-output-path" : "/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/GroupingEngine.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/GroupingEngine.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/GroupingEngine.o"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/Sources/GalleryCore/Models.swift" : {
+    "index-unit-output-path" : "/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/Models.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/Models.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/x86_64/Models.o"
+  }
+}

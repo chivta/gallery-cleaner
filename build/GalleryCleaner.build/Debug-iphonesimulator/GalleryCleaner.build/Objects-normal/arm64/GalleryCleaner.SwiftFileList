@@ -1,0 +1,16 @@
+/Users/artemvlasenko/Projects/gallerycleaner/App/Support/AppConstants.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/Support/Contracts.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/GalleryCleanerApp.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/Views/GroupCardView.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/Views/HomeView.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/ViewModels/HomeViewModel.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/Localization/L10n.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/Support/Log.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/Views/PhotoCardView.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/Services/PhotoLibraryService.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/Views/ProgressBarView.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/Services/ReviewStore.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/Views/SharedComponents.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/Views/SwipeDeckView.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/ViewModels/SwipeSessionViewModel.swift
+/Users/artemvlasenko/Projects/gallerycleaner/App/Views/TrashReviewView.swift

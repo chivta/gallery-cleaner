@@ -1,0 +1,6 @@
+Target dependency graph (3 targets)
+Target 'GalleryCleaner' in project 'GalleryCleaner'
+➜ Explicit dependency on target 'GalleryCore' in project 'GalleryCore'
+Target 'GalleryCore' in project 'GalleryCore'
+➜ Explicit dependency on target 'GalleryCore' in project 'GalleryCore'
+Target 'GalleryCore' in project 'GalleryCore' (no dependencies)

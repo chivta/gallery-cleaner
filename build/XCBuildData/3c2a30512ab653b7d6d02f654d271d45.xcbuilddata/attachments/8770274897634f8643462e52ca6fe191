@@ -1,0 +1,169 @@
+{
+  "" : {
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GalleryCleaner-primary.dia",
+    "emit-module-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GalleryCleaner-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GalleryCleaner-primary-emit-module.dia",
+    "pch" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GalleryCleaner-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GalleryCleaner-primary.swiftdeps"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/GalleryCleanerApp.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GalleryCleanerApp.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GalleryCleanerApp.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GalleryCleanerApp.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GalleryCleanerApp.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GalleryCleanerApp.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GalleryCleanerApp.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GalleryCleanerApp.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GalleryCleanerApp~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/Localization/L10n.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/L10n.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/L10n.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/L10n.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/L10n.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/L10n.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/L10n.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/L10n.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/L10n~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/Services/PhotoLibraryService.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoLibraryService.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoLibraryService.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoLibraryService.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoLibraryService.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoLibraryService.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoLibraryService.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoLibraryService.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoLibraryService~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/Services/ReviewStore.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ReviewStore.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ReviewStore.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ReviewStore.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ReviewStore.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ReviewStore.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ReviewStore.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ReviewStore.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ReviewStore~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/Support/AppConstants.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/AppConstants.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/AppConstants.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/AppConstants.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/AppConstants.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/AppConstants.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/AppConstants.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/AppConstants.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/AppConstants~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/Support/Contracts.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Contracts.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Contracts.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Contracts.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Contracts.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Contracts.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Contracts.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Contracts.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Contracts~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/Support/Log.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Log.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Log.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Log.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Log.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Log.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Log.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Log.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/Log~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/ViewModels/HomeViewModel.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeViewModel.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeViewModel.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeViewModel.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeViewModel.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeViewModel.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeViewModel.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeViewModel.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeViewModel~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/ViewModels/SwipeSessionViewModel.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeSessionViewModel.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeSessionViewModel.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeSessionViewModel.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeSessionViewModel.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeSessionViewModel.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeSessionViewModel.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeSessionViewModel.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeSessionViewModel~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/Views/GroupCardView.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GroupCardView.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GroupCardView.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GroupCardView.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GroupCardView.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GroupCardView.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GroupCardView.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GroupCardView.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/GroupCardView~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/Views/HomeView.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeView.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeView.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeView.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeView.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeView.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeView.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeView.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/HomeView~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/Views/PhotoCardView.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoCardView.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoCardView.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoCardView.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoCardView.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoCardView.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoCardView.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoCardView.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/PhotoCardView~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/Views/ProgressBarView.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ProgressBarView.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ProgressBarView.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ProgressBarView.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ProgressBarView.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ProgressBarView.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ProgressBarView.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ProgressBarView.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/ProgressBarView~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/Views/SharedComponents.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SharedComponents.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SharedComponents.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SharedComponents.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SharedComponents.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SharedComponents.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SharedComponents.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SharedComponents.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SharedComponents~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/Views/SwipeDeckView.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeDeckView.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeDeckView.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeDeckView.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeDeckView.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeDeckView.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeDeckView.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeDeckView.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/SwipeDeckView~partial.swiftmodule"
+  },
+  "/Users/artemvlasenko/Projects/gallerycleaner/App/Views/TrashReviewView.swift" : {
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/TrashReviewView.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/TrashReviewView.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/TrashReviewView.dia",
+    "index-unit-output-path" : "/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/TrashReviewView.o",
+    "llvm-bc" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/TrashReviewView.bc",
+    "object" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/TrashReviewView.o",
+    "swift-dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/TrashReviewView.swiftdeps",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/build/GalleryCleaner.build/Debug-iphonesimulator/GalleryCleaner.build/Objects-normal/x86_64/TrashReviewView~partial.swiftmodule"
+  }
+}

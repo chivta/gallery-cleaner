@@ -1,0 +1,4 @@
+module GalleryCore {
+header "GalleryCore-Swift.h"
+export *
+}

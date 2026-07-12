@@ -1,0 +1,12 @@
+{
+  "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/Sources/GalleryCore/CoreConstants.swift" : {
+    "abi-baseline-json" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/arm64/GalleryCore.abi.json",
+    "const-values" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/arm64/GalleryCore-primary.swiftconstvalues",
+    "dependencies" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/arm64/GalleryCore-primary.d",
+    "diagnostics" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/arm64/GalleryCore-primary.dia",
+    "objc-header" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/arm64/GalleryCore-Swift.h",
+    "swiftdoc" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/arm64/GalleryCore.swiftdoc",
+    "swiftmodule" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/arm64/GalleryCore.swiftmodule",
+    "swiftsourceinfo" : "/Users/artemvlasenko/Projects/gallerycleaner/GalleryCore/build/GalleryCore.build/Release-iphonesimulator/GalleryCore.build/Objects-normal/arm64/GalleryCore.swiftsourceinfo"
+  }
+}
