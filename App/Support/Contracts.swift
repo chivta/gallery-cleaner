@@ -25,6 +25,8 @@ protocol PhotoSourcing: AnyObject {
 }
 
 /// What the view models need for persisting review progress across launches.
+/// Main-actor isolated: callers are view models and the store's state backs UI directly.
+@MainActor
 protocol ReviewStoring: AnyObject {
     /// IDs the user has already reviewed (kept or queued) — excluded from future decks.
     var reviewedIDs: Set<String> { get }
