@@ -103,6 +103,56 @@ enum AppConstants {
     /// Minimum ratio of |dx|/|dy| required to lock a drag as horizontal.
     static let groupHorizontalDragRatioThreshold: CGFloat = 1.5
 
+    // MARK: - Swipe overlay labels
+
+    /// Font size of the KEEP / DELETE overlay labels on cards.
+    static let overlayLabelFontSize: CGFloat = 28
+
+    /// Padding inside the overlay label chip.
+    static let overlayLabelPadding: CGFloat = 8
+
+    /// Corner radius of the overlay label chip.
+    static let overlayLabelCornerRadius: CGFloat = 8
+
+    /// Background opacity of the overlay label chip.
+    static let overlayLabelBackgroundOpacity: Double = 0.15
+
+    // MARK: - Count badge (trash buttons)
+
+    /// Font size of the red count badge.
+    static let badgeFontSize: CGFloat = 10
+
+    /// Padding inside the badge circle.
+    static let badgePadding: CGFloat = 2
+
+    /// Top-trailing offset of the badge relative to its icon.
+    static let badgeOffset: CGFloat = 8
+
+    // MARK: - Card shadow
+
+    static let cardShadowOpacity: Double = 0.15
+    static let cardShadowRadius: CGFloat = 8
+    static let cardShadowOffsetY: CGFloat = 4
+
+    // MARK: - Group card marks
+
+    /// Border width of a keep-marked photo in the group card.
+    static let markBorderWidth: CGFloat = 3
+
+    /// Padding of the checkmark icon on a marked photo.
+    static let markCheckPadding: CGFloat = 10
+
+    /// Vertical spacing between photo rows inside the group card.
+    static let groupRowSpacing: CGFloat = 8
+
+    // MARK: - Misc animation & grid
+
+    /// Duration of the progress bar fill animation.
+    static let progressAnimationDuration: Double = 0.2
+
+    /// Spacing between cells in the trash review grid.
+    static let trashGridSpacing: CGFloat = 2
+
     // MARK: - Session progress bar action buttons
 
     /// SF Symbol name for the "kept" counter.

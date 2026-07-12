@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import GalleryCore
 
 // MARK: - Constants
@@ -23,6 +24,8 @@ private struct ReviewSnapshot: Codable {
 /// Persists review state as JSON at Application Support/GalleryCleaner/review-state.json.
 /// Marked @MainActor because view models call it from the main actor. Disk writes are
 /// small JSON, acceptable on main for a personal app.
+/// @Observable so views reading pendingDeleteIDs/reviewedIDs refresh on mutation.
+@Observable
 @MainActor
 final class ReviewStore: ReviewStoring {
 
