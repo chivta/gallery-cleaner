@@ -1,0 +1,31 @@
+name: GalleryCleaner
+options:
+  bundleIdPrefix: com.artem
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+packages:
+  GalleryCore:
+    path: GalleryCore
+targets:
+  GalleryCleaner:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    dependencies:
+      - package: GalleryCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.artem.gallerycleaner
+        # Personal-use app: automatic signing with a free personal team.
+        # Set DEVELOPMENT_TEAM after signing into Xcode (or pick the team once in the UI).
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "GalleryCleaner needs full photo access to show, keep and delete photos while you clean your gallery."
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.9"
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
