@@ -53,20 +53,18 @@ struct GroupCardView: View {
                             }
                         }
                         .padding(.horizontal, AppConstants.horizontalPadding)
+                        .padding(.bottom, AppConstants.monthCardPadding)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-                    // Footer buttons
-                    footer
-                        .padding(AppConstants.monthCardPadding)
                 }
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: AppConstants.cardCornerRadius, style: .continuous))
-        // Keep / delete labels driven by the card's own horizontal drag only.
+        // Keep / delete labels driven by the card's own horizontal drag only,
+        // shown on the side being swiped towards (keep = right, delete = left).
         // Parent-driven fly-off (action buttons) already applies its transforms
         // and overlays at the deck level, so no coupling here.
-        .overlay(alignment: .leading) {
+        .overlay(alignment: .trailing) {
             SwipeOverlayLabel(
                 text: L10n.t(.keep),
                 color: .green,
@@ -74,7 +72,7 @@ struct GroupCardView: View {
                 positiveDirection: true
             )
         }
-        .overlay(alignment: .trailing) {
+        .overlay(alignment: .leading) {
             SwipeOverlayLabel(
                 text: L10n.t(.delete),
                 color: .red,
@@ -158,25 +156,6 @@ struct GroupCardView: View {
         .onTapGesture {
             viewModel.toggleKeepMark(id: photo.id)
         }
-    }
-
-    private var footer: some View {
-        HStack(spacing: 10) {
-            Button(L10n.t(.keepAll)) {
-                viewModel.keepAll()
-            }
-            .buttonStyle(.bordered)
-            .tint(.green)
-
-            let marked = viewModel.keepMarks.count
-            let total = moment.count
-            Button(L10n.t(.keepMarkedFormat, marked, total - marked)) {
-                viewModel.resolveGroup()
-            }
-            .buttonStyle(.borderedProminent)
-            .disabled(marked == 0)
-        }
-        .frame(maxWidth: .infinity)
     }
 
 }

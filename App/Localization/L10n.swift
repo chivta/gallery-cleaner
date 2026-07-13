@@ -36,11 +36,13 @@ enum L10n {
         // Swipe session
         case keep
         case delete
-        case undo
+        case returnToPrevious
         case groupCountFormat         // %d
         case groupHint
-        case keepMarkedFormat         // %d keep, %d delete
         case keepAll
+        case deleteAll
+        case keepSelectedFormat       // %d
+        case deleteSelectedFormat     // %d
         case progressFormat           // %d of %d
         case sessionDoneTitle
         case sessionDoneBody
@@ -92,11 +94,13 @@ enum L10n {
 
         .keep: [.en: "Keep", .uk: "Залишити"],
         .delete: [.en: "Delete", .uk: "Видалити"],
-        .undo: [.en: "Undo", .uk: "Скасувати"],
+        .returnToPrevious: [.en: "Return", .uk: "Повернутися"],
         .groupCountFormat: [.en: "%d similar photos", .uk: "%d схожих фото"],
         .groupHint: [.en: "Scroll and tap the best ones to keep", .uk: "Прокрутіть і торкніться найкращих, щоб залишити"],
-        .keepMarkedFormat: [.en: "Keep %d, delete %d", .uk: "Залишити %d, видалити %d"],
         .keepAll: [.en: "Keep all", .uk: "Залишити всі"],
+        .deleteAll: [.en: "Delete all", .uk: "Видалити всі"],
+        .keepSelectedFormat: [.en: "Keep selected (%d)", .uk: "Залишити вибрані (%d)"],
+        .deleteSelectedFormat: [.en: "Delete selected (%d)", .uk: "Видалити вибрані (%d)"],
         .progressFormat: [.en: "%d of %d", .uk: "%d з %d"],
         .sessionDoneTitle: [.en: "Month reviewed!", .uk: "Місяць переглянуто!"],
         .sessionDoneBody: [.en: "Review your delete queue or pick another month.", .uk: "Перегляньте чергу видалення або оберіть інший місяць."],

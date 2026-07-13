@@ -57,17 +57,21 @@ struct SwipeDeckView: View {
                             .allowsHitTesting(false)
                     }
 
-                    // Current (top) card
+                    // Current (top) card. `.id` gives each moment a fresh view identity
+                    // so per-card state (group scroll position, loaded images) resets.
                     if let current = viewModel.current {
                         cardView(for: current)
+                            .id(current.id)
                             .offset(x: dragOffset.width, y: dragOffset.height)
                             .rotationEffect(.degrees(
                                 Double(dragOffset.width) * AppConstants.rotationFactor
                             ))
-                            .overlay(alignment: .leading) {
+                            // Labels appear on the side you're swiping towards:
+                            // keep = right swipe → trailing, delete = left → leading.
+                            .overlay(alignment: .trailing) {
                                 keepLabel(offset: dragOffset.width)
                             }
-                            .overlay(alignment: .trailing) {
+                            .overlay(alignment: .leading) {
                                 deleteLabel(offset: dragOffset.width)
                             }
                             .gesture(deckDragGesture(for: current))
@@ -87,6 +91,18 @@ struct SwipeDeckView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    withAnimation(.spring(duration: AppConstants.springBackDuration)) {
+                        viewModel.undo()
+                    }
+                } label: {
+                    Label(L10n.t(.returnToPrevious), systemImage: "arrow.uturn.backward")
+                }
+                .disabled(!viewModel.canUndo)
+            }
+        }
         .sheet(isPresented: $showTrash) {
             TrashReviewView(photoSource: photoSource, reviewStore: reviewStore)
         }
@@ -151,11 +167,7 @@ struct SwipeDeckView: View {
         } completion: {
             dragOffset = .zero
             isFlying = false
-            if moment.isSingle {
-                if keepDirection { viewModel.keep() } else { viewModel.queueDelete() }
-            } else {
-                if keepDirection { viewModel.keepAll() } else { viewModel.deleteAll() }
-            }
+            viewModel.resolve(keepDirection: keepDirection)
         }
     }
 
@@ -171,43 +183,45 @@ struct SwipeDeckView: View {
 
     // MARK: - Action buttons
 
+    /// Delete on the left, keep on the right — mirroring the swipe directions.
+    /// For group cards the labels reflect what the action will do: all photos
+    /// when nothing is marked, the selection (rest gets the opposite) otherwise.
     private var actionButtons: some View {
         HStack(spacing: AppConstants.horizontalPadding) {
-            // Undo
-            Button {
-                withAnimation(.spring(duration: AppConstants.springBackDuration)) {
-                    viewModel.undo()
-                }
-            } label: {
-                Label(L10n.t(.undo), systemImage: "arrow.uturn.backward")
-            }
-            .buttonStyle(.bordered)
-            .disabled(!viewModel.canUndo)
-
-            Spacer()
-
-            // Delete
             Button {
                 if let current = viewModel.current {
                     commitSwipe(keepDirection: false, moment: current)
                 }
             } label: {
-                Label(L10n.t(.delete), systemImage: "trash")
+                Label(deleteButtonTitle, systemImage: "trash")
             }
             .buttonStyle(.bordered)
             .tint(.red)
 
-            // Keep
+            Spacer()
+
             Button {
                 if let current = viewModel.current {
                     commitSwipe(keepDirection: true, moment: current)
                 }
             } label: {
-                Label(L10n.t(.keep), systemImage: "checkmark")
+                Label(keepButtonTitle, systemImage: "checkmark")
             }
             .buttonStyle(.borderedProminent)
             .tint(.green)
         }
+    }
+
+    private var keepButtonTitle: String {
+        guard let moment = viewModel.current, !moment.isSingle else { return L10n.t(.keep) }
+        let marked = viewModel.keepMarks.count
+        return marked == 0 ? L10n.t(.keepAll) : L10n.t(.keepSelectedFormat, marked)
+    }
+
+    private var deleteButtonTitle: String {
+        guard let moment = viewModel.current, !moment.isSingle else { return L10n.t(.delete) }
+        let marked = viewModel.keepMarks.count
+        return marked == 0 ? L10n.t(.deleteAll) : L10n.t(.deleteSelectedFormat, marked)
     }
 
     // MARK: - Completion view

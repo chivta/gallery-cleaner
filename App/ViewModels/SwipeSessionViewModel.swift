@@ -92,30 +92,6 @@ final class SwipeSessionViewModel {
         Log.info("session caching stopped")
     }
 
-    // MARK: - Single-photo actions
-
-    /// Records a keep decision and advances the deck.
-    func keep() {
-        guard let moment = current, moment.isSingle else { return }
-        let photo = moment.photos[0]
-        reviewStore.record(.keep, id: photo.id)
-        let entry = UndoEntry(moment: moment, decisions: [(id: photo.id, decision: .keep)])
-        undoStack.append(entry)
-        keptCount += 1
-        advance()
-    }
-
-    /// Records a delete decision and advances the deck.
-    func queueDelete() {
-        guard let moment = current, moment.isSingle else { return }
-        let photo = moment.photos[0]
-        reviewStore.record(.delete, id: photo.id)
-        let entry = UndoEntry(moment: moment, decisions: [(id: photo.id, decision: .delete)])
-        undoStack.append(entry)
-        deletedCount += 1
-        advance()
-    }
-
     // MARK: - Group card toggle
 
     /// Toggles the keep-mark for a photo in the current group card.
@@ -127,47 +103,32 @@ final class SwipeSessionViewModel {
         }
     }
 
-    // MARK: - Group card resolve actions
+    // MARK: - Resolve (single unified action for swipes and buttons)
 
-    /// Records .keep for all marked photos, .delete for unmarked, then advances.
-    func resolveGroup() {
+    /// Resolves the current card and advances the deck.
+    ///
+    /// - Single photo, or group with no keep-marks: the whole card gets the
+    ///   swiped decision (keep all / delete all).
+    /// - Group with keep-marks: the marked photos get the swiped decision and
+    ///   the unmarked photos get the opposite, so the group resolves fully
+    ///   either way (keep selected → delete the rest; delete selected → keep
+    ///   the rest).
+    func resolve(keepDirection: Bool) {
         guard let moment = current else { return }
+        let applyToAll = moment.isSingle || keepMarks.isEmpty
+
         var decisions: [(id: String, decision: ReviewDecision)] = []
         for photo in moment.photos {
-            let decision: ReviewDecision = keepMarks.contains(photo.id) ? .keep : .delete
+            let isMarked = keepMarks.contains(photo.id)
+            let decision: ReviewDecision = applyToAll
+                ? (keepDirection ? .keep : .delete)
+                : (isMarked == keepDirection ? .keep : .delete)
             reviewStore.record(decision, id: photo.id)
             decisions.append((id: photo.id, decision: decision))
         }
-        let kept = decisions.filter { $0.decision == .keep }.count
-        let deleted = decisions.filter { $0.decision == .delete }.count
-        keptCount += kept
-        deletedCount += deleted
-        undoStack.append(UndoEntry(moment: moment, decisions: decisions))
-        advance()
-    }
 
-    /// Records .keep for all photos in the current group, then advances.
-    func keepAll() {
-        guard let moment = current else { return }
-        var decisions: [(id: String, decision: ReviewDecision)] = []
-        for photo in moment.photos {
-            reviewStore.record(.keep, id: photo.id)
-            decisions.append((id: photo.id, decision: .keep))
-        }
-        keptCount += moment.count
-        undoStack.append(UndoEntry(moment: moment, decisions: decisions))
-        advance()
-    }
-
-    /// Records .delete for all photos in the current group, then advances.
-    func deleteAll() {
-        guard let moment = current else { return }
-        var decisions: [(id: String, decision: ReviewDecision)] = []
-        for photo in moment.photos {
-            reviewStore.record(.delete, id: photo.id)
-            decisions.append((id: photo.id, decision: .delete))
-        }
-        deletedCount += moment.count
+        keptCount += decisions.filter { $0.decision == .keep }.count
+        deletedCount += decisions.filter { $0.decision == .delete }.count
         undoStack.append(UndoEntry(moment: moment, decisions: decisions))
         advance()
     }

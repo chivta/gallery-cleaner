@@ -34,11 +34,16 @@ private func photo(offset: TimeInterval, id: String? = nil) -> PhotoRef {
     )
 }
 
+/// Tests pin an explicit threshold: the scenarios below are written around 180 s
+/// gaps, and the engine's chaining logic is what's under test — not the
+/// production default in `CoreConstants`.
+private let testMomentThreshold: TimeInterval = 180
+
 private func makeMonths(from photos: [PhotoRef]) -> [MonthPeriod] {
     GroupingEngine.makeMonths(
         from: photos,
         calendar: fixedCalendar,
-        momentThreshold: CoreConstants.momentThreshold
+        momentThreshold: testMomentThreshold
     )
 }
 
