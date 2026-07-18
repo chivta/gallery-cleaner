@@ -10,13 +10,27 @@ private enum StorageConstants {
     static let fileName = "review-state.json"
 }
 
-// MARK: - Codable snapshot
+// MARK: - Codable snapshots
 
-/// The on-disk representation of review state. Decoupled from the live struct
-/// so serialization concerns stay here and don't leak into the protocol surface.
+/// Per-photo keep history: how many times it was kept and when last.
+/// `lastKeptAt == nil` means the cooldown was reverted (undo) — the photo is
+/// eligible even though the count is preserved for the next escalation.
+private struct KeepRecord: Codable {
+    var count: Int
+    var lastKeptAt: Date?
+}
+
+/// On-disk representation, current schema.
 private struct ReviewSnapshot: Codable {
-    var reviewedIDs: [String]       // stored as array for stable JSON; loaded into Set
+    var keeps: [String: KeepRecord]
     var pendingDeleteIDs: [String]  // ordered, no duplicates
+}
+
+/// Pre-cooldown schema (permanent reviewedIDs). Migrated on load: photos that
+/// were kept become keep-count 1 with the cooldown starting at migration time.
+private struct LegacySnapshot: Codable {
+    var reviewedIDs: [String]
+    var pendingDeleteIDs: [String]
 }
 
 // MARK: - ReviewStore
@@ -24,24 +38,21 @@ private struct ReviewSnapshot: Codable {
 /// Persists review state as JSON at Application Support/GalleryCleaner/review-state.json.
 /// Marked @MainActor because view models call it from the main actor. Disk writes are
 /// small JSON, acceptable on main for a personal app.
-/// @Observable so views reading pendingDeleteIDs/reviewedIDs refresh on mutation.
+/// @Observable so views reading pendingDeleteIDs/excludedIDs refresh on mutation.
 @Observable
 @MainActor
 final class ReviewStore: ReviewStoring {
 
-    // MARK: - ReviewStoring
+    // MARK: - State
 
-    private(set) var reviewedIDs: Set<String> = []
     private(set) var pendingDeleteIDs: [String] = []
-
-    // MARK: - Private state
+    private var keeps: [String: KeepRecord] = [:]
 
     private let storeURL: URL
 
     // MARK: - Init
 
     init() {
-        // Build the file URL once; create the directory if needed.
         let base = FileManager.default.urls(
             for: StorageConstants.appSupportDirectory,
             in: .userDomainMask
@@ -58,26 +69,56 @@ final class ReviewStore: ReviewStoring {
         load()
     }
 
-    // MARK: - ReviewStoring mutations
+    // MARK: - ReviewStoring
+
+    func excludedIDs(now: Date) -> Set<String> {
+        var ids = Set(pendingDeleteIDs)
+        for (id, record) in keeps {
+            guard let lastKeptAt = record.lastKeptAt else { continue }
+            if KeepSchedule.isHidden(lastKeptAt: lastKeptAt, keepCount: record.count, at: now) {
+                ids.insert(id)
+            }
+        }
+        return ids
+    }
 
     func record(_ decision: ReviewDecision, id: String) {
-        reviewedIDs.insert(id)
-        if decision == .delete, !pendingDeleteIDs.contains(id) {
-            pendingDeleteIDs.append(id)
+        switch decision {
+        case .keep:
+            var record = keeps[id] ?? KeepRecord(count: 0, lastKeptAt: nil)
+            record.count += 1
+            record.lastKeptAt = Date()
+            keeps[id] = record
+        case .delete:
+            if !pendingDeleteIDs.contains(id) {
+                pendingDeleteIDs.append(id)
+            }
         }
         save()
     }
 
-    func unrecord(id: String) {
-        reviewedIDs.remove(id)
-        pendingDeleteIDs.removeAll { $0 == id }
+    func unrecord(_ decision: ReviewDecision, id: String) {
+        switch decision {
+        case .keep:
+            guard var record = keeps[id] else { return }
+            record.count -= 1
+            // The photo was deck-eligible before this keep (that's how it got
+            // swiped), so reverting makes it eligible again immediately.
+            record.lastKeptAt = nil
+            keeps[id] = record.count > 0 ? record : nil
+        case .delete:
+            pendingDeleteIDs.removeAll { $0 == id }
+        }
         save()
     }
 
     func finalizeDeleted(ids: [String]) {
         let removed = Set(ids)
-        // Keep IDs in reviewedIDs (spec requirement); only clear them from pendingDeleteIDs.
         pendingDeleteIDs.removeAll { removed.contains($0) }
+        // The photos no longer exist in the library; drop their keep history too.
+        for id in ids {
+            keeps[id] = nil
+        }
         save()
     }
 
@@ -91,31 +132,48 @@ final class ReviewStore: ReviewStoring {
 
         do {
             let data = try Data(contentsOf: storeURL)
-            let snapshot = try JSONDecoder().decode(ReviewSnapshot.self, from: data)
-            reviewedIDs = Set(snapshot.reviewedIDs)
-            pendingDeleteIDs = snapshot.pendingDeleteIDs
-            Log.info("ReviewStore: loaded persisted state", [
-                "reviewed": reviewedIDs.count,
-                "pendingDelete": pendingDeleteIDs.count
-            ])
+            if let snapshot = try? JSONDecoder().decode(ReviewSnapshot.self, from: data) {
+                keeps = snapshot.keeps
+                pendingDeleteIDs = snapshot.pendingDeleteIDs
+                Log.info("ReviewStore: loaded persisted state", [
+                    "keeps": keeps.count,
+                    "pendingDelete": pendingDeleteIDs.count
+                ])
+            } else {
+                let legacy = try JSONDecoder().decode(LegacySnapshot.self, from: data)
+                migrate(from: legacy)
+            }
         } catch {
             Log.error("ReviewStore: corrupt state file, resetting to empty", error: error, [
                 "path": storeURL.path
             ])
-            reviewedIDs = []
+            keeps = [:]
             pendingDeleteIDs = []
         }
     }
 
+    private func migrate(from legacy: LegacySnapshot) {
+        pendingDeleteIDs = legacy.pendingDeleteIDs
+        let pending = Set(legacy.pendingDeleteIDs)
+        let migratedAt = Date()
+        for id in legacy.reviewedIDs where !pending.contains(id) {
+            keeps[id] = KeepRecord(count: 1, lastKeptAt: migratedAt)
+        }
+        Log.info("ReviewStore: migrated legacy state", [
+            "keeps": keeps.count,
+            "pendingDelete": pendingDeleteIDs.count
+        ])
+        save()
+    }
+
     private func save() {
         let snapshot = ReviewSnapshot(
-            reviewedIDs: Array(reviewedIDs),
+            keeps: keeps,
             pendingDeleteIDs: pendingDeleteIDs
         )
 
         do {
             let data = try JSONEncoder().encode(snapshot)
-            // Atomic write: write to a temp file then replace, preventing partial writes.
             try data.write(to: storeURL, options: .atomic)
         } catch {
             Log.error("ReviewStore: failed to persist state", error: error)

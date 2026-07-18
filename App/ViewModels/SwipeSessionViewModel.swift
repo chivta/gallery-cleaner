@@ -44,9 +44,9 @@ final class SwipeSessionViewModel {
         self.photoSource = photoSource
         self.reviewStore = reviewStore
 
-        let reviewed = reviewStore.reviewedIDs
+        let excluded = reviewStore.excludedIDs(now: Date())
         self.deck = month.moments.filter { moment in
-            moment.photos.contains(where: { !reviewed.contains($0.id) })
+            moment.photos.contains(where: { !excluded.contains($0.id) })
         }
 
         Log.info("session started", [
@@ -139,7 +139,7 @@ final class SwipeSessionViewModel {
     func undo() {
         guard let entry = undoStack.popLast() else { return }
         for item in entry.decisions {
-            reviewStore.unrecord(id: item.id)
+            reviewStore.unrecord(item.decision, id: item.id)
             switch item.decision {
             case .keep: keptCount = max(0, keptCount - 1)
             case .delete: deletedCount = max(0, deletedCount - 1)

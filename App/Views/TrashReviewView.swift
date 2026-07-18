@@ -132,7 +132,7 @@ struct TrashReviewView: View {
 
     private func restoreSelected() {
         for id in selectedForRestore {
-            reviewStore.unrecord(id: id)
+            reviewStore.unrecord(.delete, id: id)
         }
         selectedForRestore = []
     }

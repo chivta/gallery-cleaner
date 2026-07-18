@@ -33,12 +33,14 @@ final class HomeViewModel {
 
     // MARK: - Derived
 
-    /// Fraction of photos in the given month that have already been reviewed.
+    /// Fraction of the month's photos currently handled: queued for deletion or
+    /// kept and still inside their keep-cooldown window.
     func reviewedFraction(for month: MonthPeriod) -> Double {
         let allIDs = Set(month.moments.flatMap { $0.photos.map(\.id) })
         guard !allIDs.isEmpty else { return 0 }
-        let reviewedCount = allIDs.intersection(reviewStore.reviewedIDs).count
-        return Double(reviewedCount) / Double(allIDs.count)
+        let excluded = reviewStore.excludedIDs(now: Date())
+        let handledCount = allIDs.intersection(excluded).count
+        return Double(handledCount) / Double(allIDs.count)
     }
 
     /// Total number of photos queued for deletion across all months.

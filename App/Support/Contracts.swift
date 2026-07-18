@@ -26,16 +26,25 @@ protocol PhotoSourcing: AnyObject {
 
 /// What the view models need for persisting review progress across launches.
 /// Main-actor isolated: callers are view models and the store's state backs UI directly.
+///
+/// Keeps are not permanent: each keep hides the photo for an escalating
+/// cooldown (`KeepSchedule` in GalleryCore — 1 month, then 6, then 12), after
+/// which it resurfaces in cleaning sessions.
 @MainActor
 protocol ReviewStoring: AnyObject {
-    /// IDs the user has already reviewed (kept or queued) — excluded from future decks.
-    var reviewedIDs: Set<String> { get }
     /// IDs queued for deletion, in decision order.
     var pendingDeleteIDs: [String] { get }
+    /// IDs excluded from decks at `now`: queued deletions plus kept photos
+    /// still inside their keep-cooldown window.
+    func excludedIDs(now: Date) -> Set<String>
+    /// .keep increments the photo's keep count and restarts its cooldown;
+    /// .delete queues the photo for deletion.
     func record(_ decision: ReviewDecision, id: String)
-    /// Reverts a decision entirely (undo in deck, restore in trash).
-    func unrecord(id: String)
-    /// Called after a successful system delete: clears pending state, keeps IDs reviewed.
+    /// Reverts a decision (undo in deck, restore in trash). For .keep this
+    /// rolls back the keep count and makes the photo eligible again.
+    func unrecord(_ decision: ReviewDecision, id: String)
+    /// Called after a successful system delete: clears the ids' state entirely
+    /// (the photos no longer exist in the library).
     func finalizeDeleted(ids: [String])
 }
 
